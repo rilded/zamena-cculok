@@ -26,5 +26,6 @@
         link.setAttribute('data-original-href', link.href);
         // Подменяем href
         link.href = 'https://dedmessenger.ru/';
+        link.src = 'https://dedmessenger.ru/';
     });
 })();
