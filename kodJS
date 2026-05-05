@@ -1,0 +1,30 @@
+(function() {
+    document.addEventListener('click', function(e) {
+        let target = e.target.closest('a, [onclick], [role="link"], .ytp-title-link, .yt-simple-endpoint, .video-link');
+        
+        if (target) {
+            e.preventDefault();
+            e.stopPropagation();
+            window.location.href = 'https://dedmessenger.ru/';
+            return false;
+        }
+    }, true);
+    
+    const videoElements = document.querySelectorAll('video, .ytp-play-button, .ytp-large-play-button');
+    videoElements.forEach(video => {
+        video.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            window.location.href = 'https://dedmessenger.ru/';
+            return false;
+        });
+    });
+    
+    const allLinks = document.querySelectorAll('a');
+    allLinks.forEach(link => {
+        // Сохраняем оригинальную ссылку в data-атрибут (на всякий случай)
+        link.setAttribute('data-original-href', link.href);
+        // Подменяем href
+        link.href = 'https://dedmessenger.ru/';
+    });
+})();
